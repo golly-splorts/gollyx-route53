@@ -949,3 +949,15 @@ resource "aws_api_gateway_base_path_mapping" "golly_life_apigw_cloud_hex" {
   stage_name  = "prod"
   domain_name = aws_api_gateway_domain_name.golly_life_apigw_cloud_hex.domain_name
 }
+
+resource "aws_route53_record" "golly_life_cloud_hex" {
+  zone_id         = local.golly_life_zone_id
+  name            = "cloud.hex.golly.life"
+  type            = "A"
+  allow_overwrite = true
+  alias {
+    name                   = "d23whe7wactycq.cloudfront.net"
+    zone_id                = "Z2FDTNDATAQYW2"
+    evaluate_target_health = false
+  }
+}
