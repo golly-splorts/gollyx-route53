@@ -928,3 +928,11 @@ resource "aws_route53_record" "golly_life_acm_cloud_hex" {
   records         = ["_0c99e072cc9b14a9793927f0f6ea00cc.wzccmgtwzk.acm-validations.aws"]
   allow_overwrite = true
 }
+
+resource "aws_route53_record" "golly_life_hex" {
+  zone_id = local.golly_life_zone_id
+  name    = "hex.golly.life"
+  type    = "CNAME"
+  ttl     = 1799
+  records = ["ch4zm.github.io."]
+}
