@@ -911,3 +911,20 @@ resource "aws_route53_record" "golly_life_cloud_viii" {
     evaluate_target_health = false
   }
 }
+
+resource "aws_route53_record" "golly_life_caa_cloud_hex" {
+  zone_id = local.golly_life_zone_id
+  name    = "cloud.hex.golly.life"
+  type    = "CAA"
+  ttl     = 1799
+  records = ["0 issue \"amazon.com\""]
+}
+
+resource "aws_route53_record" "golly_life_acm_cloud_hex" {
+  zone_id         = local.golly_life_zone_id
+  name            = "_2a8457b062c3f7bef6b25a198bf54193.cloud.hex.golly.life"
+  type            = "CNAME"
+  ttl             = 1799
+  records         = ["_0c99e072cc9b14a9793927f0f6ea00cc.wzccmgtwzk.acm-validations.aws"]
+  allow_overwrite = true
+}
