@@ -947,3 +947,16 @@ resource "aws_route53_record" "golly456_life_hex_integration" {
   ttl     = 1799
   records = ["ch4zm.github.io."]
 }
+
+resource "aws_api_gateway_domain_name" "golly456_life_apigw_cloud_hex" {
+  provider        = aws.api_region
+  domain_name     = "cloud.hex.golly456.life"
+  certificate_arn = "arn:aws:acm:us-east-1:699103353083:certificate/ec8f2c1b-9c1c-4773-b1d6-f3a4e15695da"
+}
+
+resource "aws_api_gateway_base_path_mapping" "golly456_life_apigw_cloud_hex" {
+  provider    = aws.api_region
+  api_id      = "pfnoaq7ird"
+  stage_name  = "integration"
+  domain_name = aws_api_gateway_domain_name.golly456_life_apigw_cloud_hex.domain_name
+}
