@@ -972,3 +972,20 @@ resource "aws_route53_record" "golly456_life_cloud_hex" {
     evaluate_target_health = false
   }
 }
+
+resource "aws_route53_record" "golly456_life_caa_cloud_diamond" {
+  zone_id = local.golly456_life_zone_id
+  name    = "cloud.diamond.golly456.life"
+  type    = "CAA"
+  ttl     = 1799
+  records = ["0 issue \"amazon.com\""]
+}
+
+resource "aws_route53_record" "golly456_life_acm_cloud_diamond" {
+  zone_id         = local.golly456_life_zone_id
+  name            = "_4ea41d5b62c65a1a2d923a35060dd06c.cloud.diamond.golly456.life"
+  type            = "CNAME"
+  ttl             = 1799
+  records         = ["_182f92067c643e93855cfdf782a890fb.wzccmgtwzk.acm-validations.aws"]
+  allow_overwrite = true
+}
