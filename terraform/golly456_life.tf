@@ -997,3 +997,16 @@ resource "aws_route53_record" "golly456_life_diamond_integration" {
   ttl     = 1799
   records = ["ch4zm.github.io."]
 }
+
+resource "aws_api_gateway_domain_name" "golly456_life_apigw_cloud_diamond" {
+  provider        = aws.api_region
+  domain_name     = "cloud.diamond.golly456.life"
+  certificate_arn = "arn:aws:acm:us-east-1:699103353083:certificate/153aee87-e087-467f-897e-652a09248c6b"
+}
+
+resource "aws_api_gateway_base_path_mapping" "golly456_life_apigw_cloud_diamond" {
+  provider    = aws.api_region
+  api_id      = "v12hlg71qg"
+  stage_name  = "integration"
+  domain_name = aws_api_gateway_domain_name.golly456_life_apigw_cloud_diamond.domain_name
+}
