@@ -978,3 +978,11 @@ resource "aws_route53_record" "golly_life_acm_cloud_diamond" {
   records         = ["_ca11636e327c6dbd18117fd9376b3f02.wzccmgtwzk.acm-validations.aws"]
   allow_overwrite = true
 }
+
+resource "aws_route53_record" "golly_life_diamond" {
+  zone_id = local.golly_life_zone_id
+  name    = "diamond.golly.life"
+  type    = "CNAME"
+  ttl     = 1799
+  records = ["ch4zm.github.io."]
+}
